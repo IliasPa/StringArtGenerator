@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String Art Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 aria-label="String Art Generator"><canvas id="titleCanvas"></canvas></h1>
+            <p class="subtitle">
+                Transform your photos into beautiful string art patterns. Upload an image, adjust the parameters,
+                and get a numbered sequence to create your physical string art with pins and thread.
+            </p>
+        </div>
+
+        <div class="error" id="error"></div>
+        <div class="progress" id="progress"></div>
+
+        <div class="content">
+            <div class="controls">
+                <label class="upload-section" for="imageInput">
+                    📸 Upload Your Photo
+                    <input type="file" id="imageInput" accept="image/*" style="display:none">
+                </label>
+
+                <div class="image-preview-section" id="imagePreviewSection">
+                    <h3>Image Preview & Crop</h3>
+                    <p style="text-align: center; color: #999; font-size: 0.85em; margin-bottom: 6px;">
+                        Drag to move · Scroll to zoom
+                    </p>
+                    <div class="preview-canvas-wrapper" id="previewWrapper">
+                        <canvas id="previewCanvas"></canvas>
+                    </div>
+                </div>
+
+                <div class="parameters-row">
+                    <div class="control-group">
+                        <label>Pins</label>
+                        <input type="number" id="pinsInput" placeholder="200" max="499">
+                    </div>
+
+                    <div class="control-group">
+                        <label>Lines</label>
+                        <input type="number" id="linesInput" placeholder="1000" max="9999">
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-section">
+                <button class="btn-primary" id="generateBtn" disabled>Generate String Art</button>
+                <div id="generationProgress" class="generation-progress"></div>
+                <div class="canvas-wrapper">
+                    <canvas id="canvas"></canvas>
+
+                </div>
+
+                <div class="result-buttons">
+                    <button class="btn-secondary" id="downloadBtn" disabled>📥 Download .txt</button>
+                    <button class="btn-secondary" id="showSequenceBtn" disabled>📋 Show Sequence</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sequence Modal -->
+    <div class="seq-overlay" id="seqOverlay">
+        <div class="seq-modal">
+            <button class="seq-close" id="seqCloseBtn">&#x2715;</button>
+            <div class="seq-details" id="seqDetails"></div>
+            <div class="seq-cards">
+                <div class="seq-card seq-card--side" id="seqCardPrev"></div>
+                <div class="seq-card seq-card--center" id="seqCardCurrent"></div>
+                <div class="seq-card seq-card--side" id="seqCardNext"></div>
+            </div>
+            <div class="seq-nav">
+                <button class="seq-nav-btn" id="seqPrevBtn">&#8592; Previous</button>
+                <button class="seq-nav-btn" id="seqNextBtn">Next &#8594;</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Diameter popover -->
+    <div class="diam-popover" id="diamPopover">
+        <span class="diam-popover-label">Board Ø</span>
+        <input type="number" id="diamInput" placeholder="cm" min="1" max="9999" step="1">
+        <span class="diam-popover-unit">cm</span>
+        <button id="diamConfirm">✓</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
